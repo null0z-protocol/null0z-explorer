@@ -1,0 +1,39 @@
+CREATE TABLE IF NOT EXISTS blocks (
+  height INTEGER PRIMARY KEY,
+  id TEXT NOT NULL,
+  prev TEXT NOT NULL,
+  time INTEGER NOT NULL,
+  difficulty INTEGER NOT NULL,
+  nonce TEXT NOT NULL,
+  version INTEGER NOT NULL,
+  bytes INTEGER NOT NULL,
+  reward INTEGER NOT NULL,
+  fees INTEGER NOT NULL,
+  txs INTEGER NOT NULL,
+  merged INTEGER NOT NULL DEFAULT 0,
+  treasury INTEGER NOT NULL DEFAULT 0,
+  treasury_coin TEXT NOT NULL DEFAULT '',
+  relay_share INTEGER NOT NULL DEFAULT 0,
+  relay_pool INTEGER NOT NULL DEFAULT 0,
+  relay_paid TEXT NOT NULL DEFAULT '[]',
+  relays TEXT NOT NULL DEFAULT '[]',
+  treasury_vested INTEGER NOT NULL DEFAULT 0,
+  mined TEXT NOT NULL DEFAULT '[]'
+);
+CREATE INDEX IF NOT EXISTS blocks_treasury_coin ON blocks (treasury_coin);
+CREATE UNIQUE INDEX IF NOT EXISTS blocks_id ON blocks (id);
+CREATE TABLE IF NOT EXISTS txs (
+  id TEXT PRIMARY KEY,
+  height INTEGER NOT NULL,
+  place INTEGER NOT NULL,
+  inputs INTEGER NOT NULL,
+  outputs INTEGER NOT NULL,
+  fee INTEGER NOT NULL,
+  t_in TEXT NOT NULL,
+  t_out TEXT NOT NULL,
+  relay TEXT NOT NULL DEFAULT 'null',
+  pool INTEGER NOT NULL DEFAULT 0,
+  moved TEXT NOT NULL DEFAULT '[]'
+);
+CREATE INDEX IF NOT EXISTS txs_height ON txs (height, place);
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);

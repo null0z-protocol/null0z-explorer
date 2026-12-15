@@ -1,0 +1,10 @@
+{
+  "name": "null0z-explorer",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "explorer.null0z.org", "custom_domain": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "null0z_explorer", "database_id": "<your D1 database id>" }],
+  "triggers": { "crons": ["*/10 * * * *"] }
+}
