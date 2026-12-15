@@ -6,6 +6,8 @@ protocol.
 This repository is a published copy. Development is in
 [null0z](https://github.com/null0z-protocol/null0z), at the same paths; issues and pull requests go there.
 
+Its crates build inside [null0z](https://github.com/null0z-protocol/null0z), where they come from, at the same paths: clone null0z and run `cargo build` there.
+
 ## Parts
 
 | Path | What it is |

@@ -170,12 +170,14 @@ fn relays(
     let outputs = held.clone().map(|b| ((b.at, b.name, b.until, b.owner, b.term, b.posted), b.value, !b.channel));
     let registered = coinbase::registered(height, outputs);
     // A proved wrong's pay taken back joins the pool with the block's share (`state` checks it).
-    let share = money::relay_share(height) + block.wrongs.iter().map(|wrong| wrong.taken).sum::<u64>();
+    // Checked: the node's block holds these, but a reader that panics on one stops (audit #177).
+    let taken = block.wrongs.iter().try_fold(0u64, |sum, wrong| sum.checked_add(wrong.taken));
+    let share = taken.and_then(|taken| money::relay_share(height).checked_add(taken)).unwrap_or(u64::MAX);
     let names: Vec<_> = registered.iter().map(|(relay, _)| relay.1).collect();
     checks.take(height, &block.header.id(), &names, &block.reports); // the node checked them
     checks.hold(height, &registered);
     let paid = coinbase::bonds(height, &registered, checks);
-    let (made, after) = coinbase::relay_pay(height, pool + share, *bond, &paid, checks);
+    let (made, after) = coinbase::relay_pay(height, pool.saturating_add(share), *bond, &paid, checks);
     let in_force = std::mem::replace(bond, coinbase::next_bond(height, *bond, &paid));
     let stakes = registered
         .iter()
